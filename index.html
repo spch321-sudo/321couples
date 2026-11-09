@@ -4515,7 +4515,7 @@ if('serviceWorker' in navigator){
        防無限重整：同一新版先一般更新一次，仍是舊檔就硬更新一次，再不行只顯示更新條。
        硬更新只清這個 App 自己的快取與 SW（同網域還有其他 321 App）。 ── */
   (function () {
-    var APPVER = 'v2026.1103.0010-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h', PFX = 'couples321-tw-', S = {"newVer": "已有新版本，點這裡立即更新", "updating": "正在更新到新版…", "upToDate": "已經是最新版本", "netErr": "連不上網路，請稍後再試", "ver": "版本", "check": "檢查更新", "hard": "強制更新", "hint": "發佈新版後，App 打開或切回來時會自動換成新版。"};
+    var APPVER = 'v2026.1109.0900-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109', PFX = 'couples321-tw-', S = {"newVer": "已有新版本，點這裡立即更新", "updating": "正在更新到新版…", "upToDate": "已經是最新版本", "netErr": "連不上網路，請稍後再試", "ver": "版本", "check": "檢查更新", "hard": "強制更新", "hint": "發佈新版後，App 打開或切回來時會自動換成新版。"};
     window.APPVER = APPVER;
     var UPD = { reg: null, target: '', pending: false };
     function now() { return Date.now(); }
@@ -10010,7 +10010,7 @@ window.GXA_FACTORY();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="coread.js?v=v2026.1103.0010-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h"></script>
+<script src="coread.js?v=v2026.1109.0900-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109"></script>
 <script id="GXFS">
 /* ═══ 小智全螢幕＋字級（2026-11-03，給 GXA 系 App）═══
    ① 小智面板佔滿整個畫面（原本是下方抽屜，上面還露出一截頁首）
@@ -10123,5 +10123,22 @@ window.GXA_FACTORY();
 </script>
 <script src="xzm.js?v=xzm1103"></script>
 <script>try{XZM.install(XZM.preset.mix2());}catch(e){}</script>
+<script id="CPARCFG">/* 逐句中英並讀（cpar321.js）：專題內頁＋講章逐字稿、七個專題總覽講章、會後小家聚會 */
+(function(){var o=window.showFollowup;if(typeof o==='function'){window.showFollowup=function(i){window.__cparFup=i;return o.apply(this,arguments);};}})();
+function __cparOpenMsgs(sel){var a=[];[].forEach.call(document.querySelectorAll(sel+' .msg-wrap.on'),function(w){a.push(w.id.replace('msg-wrap-',''));});return a;}
+window.CPAR321_CFG={ui:'tc',alt:'en.html',altLang:'en',delay:250,
+ strip:['GXA','GXAD','XZ2I','GXFS','GXMS','k321meet'],
+ views:[
+  {root:function(){var d=document.getElementById('detail');return d&&d.classList.contains('active')?document.getElementById('d-body'):null;},
+   code:function(){if(typeof curTopic!=='number')return null;var s='openTopic('+curTopic+');';__cparOpenMsgs('#d-body').forEach(function(t){s+='msgToggle('+t+');';});return s;},
+   wait:function(){return __cparOpenMsgs('#d-body').map(function(t){return '#msg-body-'+t;});},grab:'#d-body'},
+  {root:function(){var d=document.getElementById('page-learn');return d&&d.classList.contains('active')?document.getElementById('ringmap'):null;},
+   code:function(){var s='renderRingMap();';__cparOpenMsgs('#ringmap').forEach(function(t){s+='msgToggle('+t+');';});return s;},
+   wait:function(){return __cparOpenMsgs('#ringmap').map(function(t){return '#msg-body-'+t;});},grab:'#ringmap'},
+  {root:function(){var d=document.getElementById('followupview');return d&&d.classList.contains('active')&&typeof window.__cparFup==='number'?document.getElementById('fup-body'):null;},
+   code:function(){return 'showFollowup('+window.__cparFup+');';},grab:'#fup-body'}
+ ]};
+</script>
+<script src="cpar321.js?v=v2026.1109.0900-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109"></script>
 </body>
 </html>
