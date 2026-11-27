@@ -4476,21 +4476,26 @@ if('serviceWorker' in navigator){
   } catch (e) {}
   /* 繁／简／EN 切換：三個版本在同一個網域，資料共用；切換就是開另一個版本 */
   var BASE = SEG.replace(/-(sc|en)$/, '');
-  function langURL(l) { return (l === 'zs' ? 'sc.html' : (l === 'en' ? 'en.html' : 'index.html?tc')) + location.hash; }
-  window.cplLang = function (l) { if (l === LG) return; try { localStorage.setItem('cpl_lang', l); } catch (e) {} location.href = langURL(l); };
+  function langURL(l) { return ({zs:'sc.html',en:'en.html',ko:'ko.html',ja:'ja.html',id:'id.html',ceb:'ceb.html'}[l] || 'index.html?tc') + location.hash; }
+  var CPL_CUR = 'zs';
+  window.cplLang = function (l) { if (l === CPL_CUR) return; try { localStorage.setItem('cpl_lang', l); } catch (e) {} location.href = langURL(l); };
   (function () {
     var st = document.createElement('style');
     st.textContent = '.cpl-lang{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 8px);display:flex;gap:2px;background:rgba(255,255,255,.22);border-radius:16px;padding:2px;z-index:5}' +
       '.cpl-lang button{border:0;background:transparent;color:inherit;font-size:13px;font-weight:700;padding:4px 9px;border-radius:14px;cursor:pointer}' +
-      '.cpl-lang button.on{background:#fff;color:#92274A}.brandbar{position:relative}' +
+      '.cpl-lang button.on{background:#fff;color:#92274A}.brandbar{position:relative}.cpl-pick{padding:0}.cpl-pick .cpl-lab{display:block;font-size:13px;font-weight:700;padding:6px 12px;white-space:nowrap}.cpl-pick select{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;border:0}' +
       '.cpl-tool{cursor:pointer}body:has(#gxaxz.on) #xz-fab,body:has(#gxaroot .gxpage.on) #xz-fab{display:none!important}';
     document.head.appendChild(st);
     var bar = document.querySelector('.brandbar'); if (!bar) return;
-    var d = document.createElement('div'); d.className = 'cpl-lang';
-    [['zh', '繁'], ['zs', '简'], ['en', 'EN']].forEach(function (x) {
-      var b = document.createElement('button'); b.textContent = x[1]; if (x[0] === LG) b.className = 'on';
-      b.onclick = function (e) { e.stopPropagation(); window.cplLang(x[0]); }; d.appendChild(b);
-    });
+    var d = document.createElement('div'); d.className = 'cpl-lang cpl-pick';
+    var LGS = [['zh', '繁體中文', '繁'], ['zs', '简体中文', '简'], ['en', 'English', 'EN'], ['ko', '한국어', '한'], ['ja', '日本語', '日'], ['id', 'Bahasa Indonesia', 'ID'], ['ceb', 'Cebuano', 'CEB']];
+    var lab = document.createElement('span'); lab.className = 'cpl-lab';
+    var sel = document.createElement('select'); sel.setAttribute('aria-label', 'Language');
+    LGS.forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; if (x[0] === CPL_CUR) { o.selected = true; lab.textContent = '🌐 ' + x[2]; } sel.appendChild(o); });
+    sel.onclick = function (e) { e.stopPropagation(); };
+    sel.onchange = function (e) { e.stopPropagation(); window.cplLang(sel.value); };
+    d.onclick = function (e) { e.stopPropagation(); };
+    d.appendChild(lab); d.appendChild(sel);
     bar.appendChild(d);
   })();
   /* 今天頁、我們頁加「321 工具箱」 */
@@ -4514,7 +4519,7 @@ if('serviceWorker' in navigator){
        防無限重整：同一新版先一般更新一次，仍是舊檔就硬更新一次，再不行只顯示更新條。
        硬更新只清這個 App 自己的快取與 SW（同網域還有其他 321 App）。 ── */
   (function () {
-    var APPVER = 'v2026.1109.0900-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109', PFX = 'couples321-sc-', S = {"newVer": "已有新版本，点这里立即更新", "updating": "正在更新到新版…", "upToDate": "已经是最新版本", "netErr": "连不上网路，请稍后再试", "ver": "版本", "check": "检查更新", "hard": "强制更新", "hint": "发布新版后，App 打开或切回来时会自动换成新版。"};
+    var APPVER = 'v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127', PFX = 'couples321-sc-', S = {"newVer": "已有新版本，点这里立即更新", "updating": "正在更新到新版…", "upToDate": "已经是最新版本", "netErr": "连不上网路，请稍后再试", "ver": "版本", "check": "检查更新", "hard": "强制更新", "hint": "发布新版后，App 打开或切回来时会自动换成新版。"};
     window.APPVER = APPVER;
     var UPD = { reg: null, target: '', pending: false };
     function now() { return Date.now(); }
@@ -10009,7 +10014,7 @@ window.GXA_FACTORY();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="coread.js?v=v2026.1109.0900-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109"></script>
+<script src="coread.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127"></script>
 <script id="GXFS">
 /* ═══ 小智全螢幕＋字級（2026-11-03，給 GXA 系 App）═══
    ① 小智面板佔滿整個畫面（原本是下方抽屜，上面還露出一截頁首）
@@ -10138,6 +10143,6 @@ window.CPAR321_CFG={ui:'sc',alt:'en.html',altLang:'en',delay:250,
    code:function(){return 'showFollowup('+window.__cparFup+');';},grab:'#fup-body'}
  ]};
 </script>
-<script src="cpar321.js?v=v2026.1109.0900-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109"></script>
+<script src="cpar321.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127"></script>
 </body>
 </html>

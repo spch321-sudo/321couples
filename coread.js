@@ -93,7 +93,7 @@
     watchRoot: function () { return D.body; },
     mountTop: function (b) {
       var bar = D.querySelector('.brandbar'); if (!bar) return false;
-      b.style.cssText = 'position:absolute;left:auto;right:122px;top:calc(env(safe-area-inset-top) + 6px);width:34px;height:34px;z-index:6';
+      b.style.cssText = 'position:absolute;left:auto;right:84px;top:calc(env(safe-area-inset-top) + 6px);width:34px;height:34px;z-index:6';
       bar.appendChild(b); return true;
     }
   };
