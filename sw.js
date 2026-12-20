@@ -8,10 +8,10 @@
    ‧ fetch：網頁、JS、JSON 網路優先（no-cache），離線才用快取；圖示快取優先；
      version.json 永不快取；影音與 Range 請求不攔截
    ※ 每次改版：index.html 的 APPVER、這裡的 VER、version.json 三處要一致。 */
-var VER = 'v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220';
+var VER = 'v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220b';
 var PFX = 'couples321-tw-';
 var CACHE = PFX + VER;
-var SHELL = ['./', './index.html','./xz2.js', './xzm.js', './sc.html', './en.html', './ko.html', './ja.html', './id.html', './ceb.html', './manifest-ko.webmanifest', './manifest-ja.webmanifest', './manifest-id.webmanifest', './manifest-ceb.webmanifest', './xz2-ko.js', './xz2-ja.js', './xz2-id.js', './xz2-ceb.js', './xzm-ko.js', './xzm-ja.js', './xzm-id.js', './xzm-ceb.js', './manifest.webmanifest', './manifest-sc.webmanifest', './manifest-en.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './coread.js', './peerjs.min.js', './cpar321.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220'];
+var SHELL = ['./', './index.html','./xz2.js', './xzm.js', './sc.html', './en.html', './ko.html', './ja.html', './id.html', './ceb.html', './manifest-ko.webmanifest', './manifest-ja.webmanifest', './manifest-id.webmanifest', './manifest-ceb.webmanifest', './xz2-ko.js', './xz2-ja.js', './xz2-id.js', './xz2-ceb.js', './xzm-ko.js', './xzm-ja.js', './xzm-id.js', './xzm-ceb.js', './manifest.webmanifest', './manifest-sc.webmanifest', './manifest-en.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './coread.js', './peerjs.min.js', './cpar321.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220b'];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
