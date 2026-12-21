@@ -4245,7 +4245,7 @@ if('serviceWorker' in navigator){
        防無限重整：同一新版先一般更新一次，仍是舊檔就硬更新一次，再不行只顯示更新條。
        硬更新只清這個 App 自己的快取與 SW（同網域還有其他 321 App）。 ── */
   (function () {
-    var APPVER = 'v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h', PFX = 'couples321-en-', S = {"newVer": "新しいバージョンが用意できました — タップして更新", "updating": "新しいバージョンに更新しています…", "upToDate": "最新バージョンです", "netErr": "接続できません — しばらくしてからもう一度お試しください", "ver": "バージョン", "check": "更新を確認", "hard": "強制更新", "hint": "新しいバージョンが公開されると、次に開いたとき、または戻ってきたときに自動で更新されます。"};
+    var APPVER = 'v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h-pn1222', PFX = 'couples321-en-', S = {"newVer": "新しいバージョンが用意できました — タップして更新", "updating": "新しいバージョンに更新しています…", "upToDate": "最新バージョンです", "netErr": "接続できません — しばらくしてからもう一度お試しください", "ver": "バージョン", "check": "更新を確認", "hard": "強制更新", "hint": "新しいバージョンが公開されると、次に開いたとき、または戻ってきたときに自動で更新されます。"};
     window.APPVER = APPVER;
     var UPD = { reg: null, target: '', pending: false };
     function now() { return Date.now(); }
@@ -9011,7 +9011,7 @@ var PRON321 = (function () {
   }
   /* std：'tw'（臺灣國語）或 'cn'（普通話）；voice：語音名稱（zh-TW-… / zh-CN-…）或語系 */
   /* 321-reading-pronunciation 2026-12-20：整詞同音字表（行 háng、撒、奧古斯督、楚女、長子→紫…），只改送去語音的字 */
-  var PRE321 = [[/[種种]地/g,'眾第'],[/看中/g,'看眾'],[/[處处]女/g,'楚女']].concat([[/同行/g,"同形"],
+  var PRE321 = [[/[種种]地/g,'眾第'],[/看中/g,'看眾'],[/[處处]女/g,'楚女']].concat([[/多行(?=神蹟|神迹|奇事|奇蹟|奇迹|不義|不义|善事)/g,'多形'],[/同行/g,"同形"],
  [/倒嚼/g,"倒叫"],
  [/切切/g,"怯怯"],
  [/(本|名|身|福|[緣缘])分/g,"$1份"],
@@ -9886,7 +9886,7 @@ window.GXA_FACTORY();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="coread.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h"></script>
+<script src="coread.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h-pn1222"></script>
 <script id="GXFS">
 /* ═══ 小智全螢幕＋字級（2026-11-03，給 GXA 系 App）═══
    ① 小智面板佔滿整個畫面（原本是下方抽屜，上面還露出一截頁首）

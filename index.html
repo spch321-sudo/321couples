@@ -4520,7 +4520,7 @@ if('serviceWorker' in navigator){
        防無限重整：同一新版先一般更新一次，仍是舊檔就硬更新一次，再不行只顯示更新條。
        硬更新只清這個 App 自己的快取與 SW（同網域還有其他 321 App）。 ── */
   (function () {
-    var APPVER = 'v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h', PFX = 'couples321-tw-', S = {"newVer": "已有新版本，點這裡立即更新", "updating": "正在更新到新版…", "upToDate": "已經是最新版本", "netErr": "連不上網路，請稍後再試", "ver": "版本", "check": "檢查更新", "hard": "強制更新", "hint": "發佈新版後，App 打開或切回來時會自動換成新版。"};
+    var APPVER = 'v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h-pn1222', PFX = 'couples321-tw-', S = {"newVer": "已有新版本，點這裡立即更新", "updating": "正在更新到新版…", "upToDate": "已經是最新版本", "netErr": "連不上網路，請稍後再試", "ver": "版本", "check": "檢查更新", "hard": "強制更新", "hint": "發佈新版後，App 打開或切回來時會自動換成新版。"};
     window.APPVER = APPVER;
     var UPD = { reg: null, target: '', pending: false };
     function now() { return Date.now(); }
@@ -9303,7 +9303,7 @@ var PRON321 = (function () {
   }
   /* std：'tw'（臺灣國語）或 'cn'（普通話）；voice：語音名稱（zh-TW-… / zh-CN-…）或語系 */
   /* 321-reading-pronunciation 2026-12-20：整詞同音字表（行 háng、撒、奧古斯督、楚女、長子→紫…），只改送去語音的字 */
-  var PRE321 = [[/[種种]地/g,'眾第'],[/看中/g,'看眾'],[/[處处]女/g,'楚女']].concat([[/同行/g,"同形"],
+  var PRE321 = [[/[種种]地/g,'眾第'],[/看中/g,'看眾'],[/[處处]女/g,'楚女']].concat([[/多行(?=神蹟|神迹|奇事|奇蹟|奇迹|不義|不义|善事)/g,'多形'],[/同行/g,"同形"],
  [/倒嚼/g,"倒叫"],
  [/切切/g,"怯怯"],
  [/(本|名|身|福|[緣缘])分/g,"$1份"],
@@ -10178,7 +10178,7 @@ window.GXA_FACTORY();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="coread.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h"></script>
+<script src="coread.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h-pn1222"></script>
 <script id="GXFS">
 /* ═══ 小智全螢幕＋字級（2026-11-03，給 GXA 系 App）═══
    ① 小智面板佔滿整個畫面（原本是下方抽屜，上面還露出一截頁首）
@@ -10307,7 +10307,7 @@ window.CPAR321_CFG={ui:'tc',alt:'en.html',altLang:'en',delay:250,
    code:function(){return 'showFollowup('+window.__cparFup+');';},grab:'#fup-body'}
  ]};
 </script>
-<script src="cpar321.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h"></script>
+<script src="cpar321.js?v=v2026.1127.1200-cr1-fs1103-xz1103-au1103-xzm1103-rf1105h-cs1109-ml1127-st1205-pn1220-gn1220bc-gn1220-bg1221h-pn1222"></script>
 <script src="bgm321.js?v=bg1221h"></script>
 </body>
 </html>
